@@ -31,23 +31,16 @@ The transitions of the FSM are:
 
 The FSM is defined by a Java interface.  This interface defines the transition methods of the FSM.  So, we create an interface:
 
-public interface TaskFsm {
-    TaskFsm block();
-
-    TaskFsm delete();
-
-    TaskFsm done();
-
-    TaskFsm start(long timeslice);
-
-    TaskFsm stop();
-
-    TaskFsm stopped();
-
-    TaskFsm suspended();
-
-    TaskFsm unblock();
-}
+    public interface TaskFsm {
+        TaskFsm block();
+        TaskFsm delete();
+        TaskFsm done();
+        TaskFsm start(long timeslice);
+        TaskFsm stop();
+        TaskFsm stopped();
+        TaskFsm suspended();
+        TaskFsm unblock();
+    }
 
 ## State Model
 
