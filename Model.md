@@ -6,9 +6,48 @@ Describing the Finite State Machine model and how it is implemented in the frame
 
 The best way to understand the Tron FSM framework is to use a simple FSM example that we'll use to understand the framework.  We'll be using the same Task FSM from the SMC example.  Here's the state diagram:
 
+![Task FSM](http://smc.sourceforge.net/Images/SmcTaskMap.png)
 
+The Task's states are:
 
+* Running: the task is actively doing work. The task is allowed to run for a specified time limit.
+* Suspended: the task is waiting to run again since it is not yet completed.
+* Stopped: the task has either completed running or externally stopped.
+* Blocked: the uncompleted task is externally prevented from running again. It will stay in this state until either stopped or unblocked.
+* Stopping: the task is cleaning up allocated resources before entering the stop state.
+* Deleted: the task is completely stopped and all associated resources returned. The task may now be safely deleted. This is the FSM end state.
 
+The transitions of the FSM are:
+
+* start
+* suspend
+* done
+* unblock
+* stop
+* block
+* delete
+
+## The Finite State Machine
+
+The FSM is defined by a Java interface.  This interface defines the transition methods of the FSM.  So, we create an interface:
+
+public interface TaskFsm {
+    TaskFsm block();
+
+    TaskFsm delete();
+
+    TaskFsm done();
+
+    TaskFsm start(long timeslice);
+
+    TaskFsm stop();
+
+    TaskFsm stopped();
+
+    TaskFsm suspended();
+
+    TaskFsm unblock();
+}
 
 ## State Model
 
