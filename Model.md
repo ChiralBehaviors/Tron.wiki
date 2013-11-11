@@ -83,6 +83,25 @@ This factory method takes four arguments:
 * initialState - the initial state of the FSM
 * sync - a boolean to indicate whether the FSM transitions should be synchronized and thread safe.
 
+When the FSM is created, the instance's current state is the state you passed into this factory method.
+
+## The Fsm Class
+
+The Fsm class defines the following public methods:
+
+    public void enterStartState()
+    public Context getContext()
+    getCurrentState()
+    public Transitions getPreviousState()
+    public String getTransition()
+    public Transitions getTransitions()
+    public Transitions pop()
+    public void push(Transitions state)
+    public void setCurrentState(Transitions state)
+    public void setLog(Logger log)
+
+The _enterStartState()_ method executes the entry action of the initial state of the FSM.
+
 ## State Model
 
 In Tron, the states of the finite state machine are represented by Java enumerations.  The use of enumerations has several advantages.  First, the instances of an enumerations are singletons.  This means that the states of the FSM are singletons.  This leads to a very efficient model because we don't have to cons up a bunch of instances to represent the same state.  Because these instances are public and statically accessible, you can use them in == comparisons.  Quite handy.
