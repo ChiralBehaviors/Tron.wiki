@@ -44,6 +44,45 @@ The FSM is defined by a Java interface.  This interface defines the transition m
 
 Note that the return type of each transition method is the interface itself.  This is a requirement in the Tron FSM model, as the transition returns the next state transition.
 
+## The Finite State Machine Context
+
+The context of a finite state machine is the object that actually implements the actions taken by the FSM.  Continuing with the Task FSM example, we can define the interface for our TaskModel:
+
+    public interface TaskModel {
+        void blockTask();
+        void continueTask();
+        void releaseResources();
+        void startSliceTimer(long timeslice);
+        void stopSliceTimer();
+        void stopTask();
+        void suspendTask();
+    }
+
+## Finite State Machine Implementation
+
+Your FSM is implemented by the com.hellblazer.tron.Fsm class.  This class has two type parameters:
+
+
+* Context
+* Transitions
+
+The _Context_ type is the interface or class that you use to implement the actions taken by the FSM, such as the TaskModel.  The _Transitions_ type is the FSM transition interface, for example, the TaskFsm interface that we defined above.
+
+### Creating a Finite State Machine
+
+Creating an FSM is done by the static factory method on the com.hellblazer.tron.Fsm class.  For example:
+
+    TaskModel context = ...;
+    Fsm<TaskModel, TaskFsm> fsm = Fsm.construct(context, TaskFsm.class,
+                                                Task.Suspended, false);
+
+This factory method takes four arguments:
+
+* fsmContext - the instance to use as the _context_ of the FSM
+* transitions - the interface class that defines the transitions interface of the FSM
+* initialState - the initial state of the FSM
+* sync - a boolean to indicate whether the FSM transitions should be synchronized and thread safe.
+
 ## State Model
 
 In Tron, the states of the finite state machine are represented by Java enumerations.  The use of enumerations has several advantages.  First, the instances of an enumerations are singletons.  This means that the states of the FSM are singletons.  This leads to a very efficient model because we don't have to cons up a bunch of instances to represent the same state.  Because these instances are public and statically accessible, you can use them in == comparisons.  Quite handy.
@@ -60,6 +99,29 @@ Continuing on with the Task FSM, we can define the states of the FSM with an enu
         Stopping,
         Suspended;
     }
+
+### State Transition Model
+
+In Tron, state transitions are implemented as methods.  The return value of the transition method is the next state that the FSM is to transition to.  This is why each transition method returns the FSM interface type.  For example, a simple transition simply returns the next state:
+
+    public TaskFsm unblock() {
+        return Suspended;
+    }
+
+Here, the next state is the Suspended state of the TaskFsm.
+
+Note that because these are methods, you can do anything you want in the method.  Thus, you can use if/then/else statements to determine what the next state is.  This is how we implement transition guards in Tron:
+
+    public MyFsm readReady(ByteBuffer buffer) {
+        if (buffer.hasRemaining) {
+            buffer.compact();
+            return ReadMessage;
+        } else {
+            return ProcessMessage;
+        }
+    }
+
+
 
 ### Implementing the transitions
 
