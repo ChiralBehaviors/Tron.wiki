@@ -42,10 +42,21 @@ The FSM is defined by a Java interface.  This interface defines the transition m
         TaskFsm unblock();
     }
 
+Note that the return type of each transition method is the interface itself.  This is a requirement in the Tron FSM model, as the transition returns the next state transition.
+
 ## State Model
 
 In Tron, the states of the finite state machine are represented by Java enumerations.  The use of enumerations has several advantages.  First, the instances of an enumerations are singletons.  This means that the states of the FSM are singletons.  This leads to a very efficient model because we don't have to cons up a bunch of instances to represent the same state.  Because these instances are public and statically accessible, you can use them in == comparisons.  Quite handy.
 
-Java enumerations can also implement interfaces.  This is necessary as we'll see later, as the states of the FSM implement the transition interface of the FSM.  We can thus add methods to the enumeration class.  A little known feature of Java enumerations is that the enumeration instances, themselves, can override and implement methods, specializing their behavior.
+Java enumerations can also implement interfaces.  This is necessary, as the states of the FSM implement the transition interface of the FSM (e.g. the TaskFsm interface we defined above).  We can thus add methods to the enumeration class.  A little known feature of Java enumerations is that the enumeration instances, themselves, can override and implement methods, specializing their behavior.
 
-So, what we end up with is an FSM state model where we program the 
+Continuing on with the Task FSM, we can define the states of the FSM with an enumeration:
+
+    public enum Task {
+        Blocked,
+        Deleted,
+        Running,
+        Stopped,
+        Stopping,
+        Suspended;
+    }
