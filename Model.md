@@ -121,7 +121,19 @@ Note that because these are methods, you can do anything you want in the method.
         }
     }
 
+### Accessing the FSM and the FSM Context
 
+The astute observer will notice that the Java enumeration model, while very efficient and compact, doesn't allow us to create new instances of the enumerations - that is, they're _singletons_.  But we want to make FSM instances that will have instance specific behavior that is defined by that instance's state.  That is, we don't want to have a statically defined state behavior that we can't use in different instances.
+
+Tron gets around this problem by providing static accessor methods on the com.hellblazer.tron.Fsm class:
+
+    public static <Context> Context thisContext()
+    public static <Context, Transitions> Fsm<Context, Transitions> thisFsm()
+
+Inside your transition methods, you can access both the _context_ and the current FSM _instance_ that is executing the transition method:
+
+    TaskModel context = Fsm.thisContext();
+    Fsm<TaskModel, TaskFsm> fsm = Fsm.thisFsm();
 
 ### Implementing the transitions
 
@@ -146,6 +158,32 @@ So how do we implement the FSM?  We do that by implementing the transitions defi
     }
 
 These methods defined at the top level of the enumeration class are known as the _default_ transitions for the states.  These methods are inherited by each of the enumeration.  Currently, they simply return _null_, which is the _internal loopback_ state transition.  However, each state responds differently to the transition.  So, how do we implement that behavior?
+
+First, we define two static helper methods on the enumeration to give us access to the FSM context:
+
+    private static TaskModel context() {
+        TaskModel context = Fsm.thisContext();
+        return context;
+    }
+
+Of course we could simply repeat this code block whenever we need the FSM context, but this convenience method helps keep our code compact and understandable.
+
+### Entry and Exit Actions
+
+States may define additional methods that are marked either as entry or exit actions.  These actions are executed when the state is entered or exited, respectively.  In Tron, this is done by using the @Entry and @Exit annotations.  For example:
+
+    Running() {
+        @Exit
+        public void exit() {
+            context().stopSliceTimer();
+        }
+    }
+
+In this example, the **Running** state defines an action to take when the FSM transitions from the **Running** state to another state.  In this example, we make use of the previously defined _context()_ method to send the message to our TaskModel to stop the slice timer.
+
+## Full Example
+
+So, with all that out of the way, lets finish the example. 
 
 To implement the transition behavior for each of states, we simply override the method on that state.  Here's the completed Task state transition implementation:
 
