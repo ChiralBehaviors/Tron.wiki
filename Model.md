@@ -181,7 +181,7 @@ States may define additional methods that are marked either as entry or exit act
 
 In this example, the **Running** state defines an action to take when the FSM transitions from the **Running** state to another state.  In this example, we make use of the previously defined _context()_ method to send the message to our TaskModel to stop the slice timer.
 
-## Full Example
+## Putting It All Together
 
 So, with all that out of the way, lets finish the example. 
 
