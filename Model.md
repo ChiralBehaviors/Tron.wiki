@@ -406,3 +406,11 @@ To implement the transition behavior for each of states, we simply override the 
             return null;
         }
     }
+
+## Look at the Code
+
+You can find the Task FSM example, and a simple test for it in the Tron codebase:
+
+[Task FSM implementation](https://github.com/Hellblazer/Tron/tree/master/src/test/java/com/hellblazer/tron/examples/task)
+[Task FSM Simple Test]
+(https://github.com/Hellblazer/Tron/blob/master/src/test/java/com/hellblazer/tron/TestTask.java)
