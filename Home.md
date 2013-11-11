@@ -8,3 +8,7 @@ The problem that I faced with the SMC was the code generation process and the co
 Thus, I decided that I wanted a Java only framework - because really, I don't care about state machines in Perl, TCL, C++ or any of the host of languages that SMC generates state machines for.  I just don't.  But I do care about building high quality state machines in Java because that's where I do all my work.
 
 So here it is.  Tron is a very simple framework that's designed to make all this easy, integrate naturally with your favorite Java IDE and make the development, debugging and maintenance of sophisticated FSMs a natural and productive part of your Java toolkit.
+
+## Further Reading
+
+[The Model](https://github.com/Hellblazer/Tron/wiki/Model) - an explanation of the Tron FSM model and how to implement one.
