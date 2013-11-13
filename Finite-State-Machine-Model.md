@@ -128,3 +128,15 @@ Transition guards are simple the code used to implement the decision about how t
             return null; // loopback transition
         }
     }
+
+### Entry and Exit Actions
+
+![Entry and Exit Actions](http://smc.sourceforge.net/Images/EntryExit.png)
+
+When a transition leaves a state, it executes the state's exit actions after executing the transition actions. When a transition enters a state, it executes the state's entry actions. A transition executes actions in this order:
+
+1. "From" state's exit actions.
+2. Set the current state to null.
+3. The transition actions in the same order as defined in the .sm file.
+4. Set the current state to the "to" state.
+1. "To" state's entry actions.
