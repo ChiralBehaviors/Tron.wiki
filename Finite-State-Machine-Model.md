@@ -11,7 +11,7 @@ A finite state machine in Tron is defined by a single interface that declares th
        MyFsm transitionC();
     }
 
-Note that because transitions are simply methods, they may take arguments:
+Note that transitions are simply methods; they may take arguments:
 
     public interface Protocol {
        Protocol readReady(ByteBuffer in);
@@ -19,9 +19,23 @@ Note that because transitions are simply methods, they may take arguments:
        Protocol accept(SocketChannel channel);
     }
 
-### Finite State Machine Context
+#### Finite State Machine Context
 
 Every FSM has a context object that implements the actions of the FSM.  This object is supplied when the FSM instance is created.
+
+#### FSM Execution State
+
+The executing state of an FSM is composed of:
+
+* current state - the state the Fsm is currently in.
+* previous state - the previous state of the Fsm
+* transition - the last transition fired on the previous state
+* state stack - the stack of pushed states
+* log - the Log4J logger that the instance uses
+
+#### Synchronization
+
+Tron provides thread safe running of FSM instances.  This ensures that state transitions within the FSM happen synchronously.  When constructing an FSM, the code can choose to enable synchronization or leave it ravaged by your multi threaded whims, you stateless, asynchronous brute you.
 
 ### State Model
 
@@ -162,3 +176,12 @@ When a transition leaves a state, it executes the state's exit actions after exe
 2. "From" state's exit actions. 
 3. Set the current state to the "to" state.
 4. "To" state's entry actions.
+
+Entry and exit actions are void methods on the state enumeration that take no arguments.  They are marked with the @Entry and @Exit annotation.  For example: 
+
+    Login() {
+        @Entry
+        public void entry() {
+            context().dispatchLogin();
+        }
+    }
