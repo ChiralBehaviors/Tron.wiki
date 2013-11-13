@@ -166,6 +166,20 @@ This causes the state machine to:
 
 When Fsm issues a pop transition, control will return to BlockPop state and the pop transition is issued with that as the current state.
 
+#### Pop Transition
+
+![Pop Transition](http://smc.sourceforge.net/Images/PopTrans.png)
+
+The pop transition differs from the simple and push transition in that:
+
+The end state is not specified. That is because the pop transition will return to whatever state issued the corresponding push.  The state returned by the transition is ignored.
+
+The pop returns the return state to which the Fsm will pop as the result of calling the pop() method of the Fsm.  You can use the return value to send a transition to the popped state.
+
+In the above example, if the resource request is granted, the state machine returns to the corresponding state that did the push and then takes that state's OK transition. If the request is denied, the same thing happens except the FAILED transition is taken. For example:
+
+
+
 ### Entry and Exit Actions
 
 ![Entry and Exit Actions](http://smc.sourceforge.net/Images/EntryExit.png)
@@ -177,7 +191,7 @@ When a transition leaves a state, it executes the state's exit actions after exe
 3. Set the current state to the "to" state.
 4. "To" state's entry actions.
 
-Entry and exit actions are void methods on the state enumeration that take no arguments.  They are marked with the @Entry and @Exit annotation.  For example: 
+Entry and Exit actions are void methods on the state enumeration that take no arguments.  They are marked with the @Entry and @Exit annotation.  For example: 
 
     Login() {
         @Entry
