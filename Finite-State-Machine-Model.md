@@ -123,6 +123,10 @@ As transitions are methods, any arbitrary code can be executed in them.  For exa
         }
     }
 
+#### FSM Execution State When Actions are Performed
+
+All actions execute with a constant FSM execution state, regardless of the type of transaction.  For example, if firing a push or pop transaction, the current state of the FSM, during the **entire** execution of the transition method remains unchanged. 
+
 #### Transition Guards
 
 ![Transition Guards](http://smc.sourceforge.net/Images/TransGuard.png)
@@ -161,10 +165,11 @@ For example:
 
 This causes the state machine to:
 
-1. Transition to the BlockPop state.
-2. Execute the BlockPop entry actions.
-3. Push to the Wait.Blocked state.
-4 Execute the Wait.Blocked entry actions.
+1. Execute all actions in the transition in the current state of the Fsm.
+2. Transition to the BlockPop state.
+3. Execute the BlockPop entry actions.
+4. Push to the Wait.Blocked state.
+5. Execute the Wait.Blocked entry actions.
 
 When Fsm issues a pop transition, control will return to BlockPop state and the pop transition is issued with that as the current state.
 
