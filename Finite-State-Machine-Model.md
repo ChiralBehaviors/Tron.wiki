@@ -45,3 +45,21 @@ In this example, the next state of the FSM when this _transitionA()_ transition 
 
 #### An External Loopback Transition
 
+![An External Loopback Transition](http://smc.sourceforge.net/Images/Loopback.png)
+
+An external loopback leaves the current state of the FSM the same and "loops" back to it. This means that the state's exit and entry actions are executed. This is in contrast to an internal loopback transition.  For example:
+
+    A() {
+        public MyFsm transitionA() { return A }
+    }
+
+#### An Internal Loopback Transition
+
+![An Internal Loopback Transition](http://smc.sourceforge.net/Images/InternalLoopback.png)
+
+Returning _null_ as the next state causes the Fsm to remain in the current state. This means that the state's exit and entry actions are not executed. This is in contrast to an external loopback transition.  For example:
+
+    A() {
+        public MyFsm transitionA() { return null }
+    }
+
