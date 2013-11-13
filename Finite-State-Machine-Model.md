@@ -117,8 +117,7 @@ Transition guards are simple the code used to implement the decision about how t
         public MyFsm run() {
             MyContext ctxt = Fsm.thisContext();
             // Guard condition
-            if (ctxt.isProcessorAvailable() == true &&
-                ctxt.getConnection().isOpen() == true) {
+            if (ctxt.isValid()) {
                 // Actions
                 ctxt.stopTimer("Idle");
                 ctxt.doWork();
