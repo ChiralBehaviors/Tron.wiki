@@ -19,6 +19,10 @@ Note that because transitions are simply methods, they may take arguments:
        Protocol accept(SocketChannel channel);
     }
 
+### Finite State Machine Context
+
+Every FSM has a context object that implements the actions of the FSM.  This object is supplied when the FSM instance is created.
+
 ### State Model
 
 States are represented in Tron by Java enum singleton instances.  The enclosing enumeration class of these singletons forms a natural grouping of states, forming a nice analog to the [SMC state map](http://smc.sourceforge.net/SmcManual.htm).  The Java enumeration class implements the Fsm _Transitions_ interface:
@@ -31,6 +35,30 @@ States are represented in Tron by Java enum singleton instances.  The enclosing 
        public MyFsm transitionC() { return null; }
     }
 
+In the example above, the methods of the MyFsm interface are defined on the enclosing Java enumeration class.  Java enumerations also allow defining methods on the enumeration singleton instances themselves.  Thus, we can specialize transition behavior on the state enum, rather than simply for the entire set of enumeration values.  For example:
+
+    public enum State implements MyFsm {
+        A() {
+           public MyFsm transitionA() { return B; }
+        }, 
+        B() {
+           public MyFsm transitionA() { return A; }
+           public MyFsm transitionB() { return C; }
+        }, 
+        C() {
+           public MyFsm transitionC() { return D; }
+        }, 
+        D() {
+           public MyFsm transitionA() { return A; }
+        };
+
+       public MyFsm transitionA() { return null; }
+       public MyFsm transitionB() { return null; }
+       public MyFsm transitionC() { return null; }
+    }
+
+In this example, we have four states: A, B, C and D.  State A defines transitionA().  State B defines transtitions transitionA() and transitonB().  States C and D define the transitions transitionC() and transitionA() respectively.
+
 ### Transition
 
 #### Simple Transition
@@ -38,8 +66,10 @@ States are represented in Tron by Java enum singleton instances.  The enclosing 
 ![Simple Transition](http://smc.sourceforge.net/Images/SimpleTrans.png)
 
 A simple transition is a method that returns the next state of the FSM.  In its simplest form:
-
-    public MyFsm transitionA() { return B }
+    
+    Idle() {
+        public MyFsm run() { return Running }
+    
 
 In this example, the next state of the FSM when this _transitionA()_ transition is fired is the **B** state.
 
@@ -49,8 +79,8 @@ In this example, the next state of the FSM when this _transitionA()_ transition 
 
 An external loopback leaves the current state of the FSM the same and "loops" back to it. This means that the state's exit and entry actions are executed. This is in contrast to an internal loopback transition.  For example:
 
-    A() {
-        public MyFsm transitionA() { return A }
+    Idle() {
+        public MyFsm timeout() { return Idle }
     }
 
 #### An Internal Loopback Transition
@@ -59,7 +89,21 @@ An external loopback leaves the current state of the FSM the same and "loops" ba
 
 Returning _null_ as the next state causes the Fsm to remain in the current state. This means that the state's exit and entry actions are not executed. This is in contrast to an external loopback transition.  For example:
 
-    A() {
-        public MyFsm transitionA() { return null }
+    Idle() {
+        public MyFsm timeout() { return null }
+    }
+
+#### A Transition with Actions
+
+![A Transition with Actions](http://smc.sourceforge.net/Images/TransAct.png)
+
+As transitions are methods, any arbitrary code can be executed in them.  For example: 
+
+    Idle() {
+        public MyFsm run() {
+            Fsm.thisContext().stopTimer("Idle");
+            Fsm.thisContext().doWork();
+            return Running;
+        }
     }
 
