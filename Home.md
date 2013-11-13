@@ -3,7 +3,7 @@ Welcome to the Tron wiki!
 
 ## Further Reading
 
-[The Model](https://github.com/Hellblazer/Tron/wiki/Model) - an explanation of the Tron FSM model and how to implement one.
+[Task FSM Example](https://github.com/Hellblazer/Tron/wiki/Task-FSM-Example) - an introduction to the Tron FSM model through a simple Task FSM.
 
 ## Introduction
 
