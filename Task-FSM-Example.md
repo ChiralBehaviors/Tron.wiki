@@ -136,7 +136,7 @@ Note that because these are methods, you can do anything you want in the method.
 
 ### Accessing the FSM and the FSM Context
 
-The astute observer will notice that the Java enumeration model, while very efficient and compact, doesn't allow us to create new instances of the enumerations - that is, they're _singletons_.  But we want to make FSM instances that will have instance specific behavior that is defined by that instance's state.  That is, we don't want to have a statically defined state behavior that we can't use in different instances.
+The astute observer will notice that the Java enumeration model, while very efficient and compact, doesn't allow us to create new instances of the enumerations - that is, they're _singletons_.  But we want to make FSM instances that will have Fsm instance specific behavior that is defined by that Fsm instance's state.  That is, we don't want to have a statically defined state behavior.
 
 Tron gets around this problem by providing static accessor methods on the com.hellblazer.tron.Fsm class:
 
