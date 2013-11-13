@@ -75,6 +75,8 @@ In this example, we have four states: A, B, C and D.  State A defines transition
 
 ### Transition
 
+As mentioned previously, transitions are simply methods on a Java enumeration singleton.  A transition method may have arguments and returns the next state of the Fsm.
+
 #### Simple Transition
 
 ![Simple Transition](http://smc.sourceforge.net/Images/SimpleTrans.png)
@@ -178,7 +180,18 @@ The pop returns the return state to which the Fsm will pop as the result of call
 
 In the above example, if the resource request is granted, the state machine returns to the corresponding state that did the push and then takes that state's OK transition. If the request is denied, the same thing happens except the FAILED transition is taken. For example:
 
-
+    Waiting() {
+        public MyFsm granted() {
+            Fsm.thisFsm().pop().ok();
+            Fsm.thisContext().cleanUp();
+            return null; // value always ignored in a pop transition
+        }
+        public MyFsm granted() {
+            Fsm.thisFsm().pop().failed();
+            Fsm.thisContext().cleanUp();
+            return null; // value always ignored in a pop transition
+        }
+    }
 
 ### Entry and Exit Actions
 
