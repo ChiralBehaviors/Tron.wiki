@@ -107,3 +107,25 @@ As transitions are methods, any arbitrary code can be executed in them.  For exa
         }
     }
 
+#### Transition Guards
+
+![Transition Guards](http://smc.sourceforge.net/Images/TransGuard.png)
+
+Transition guards are simple the code used to implement the decision about how to transition to the next state.  For example:
+
+    Idle() {
+        public MyFsm run() {
+            MyContext ctxt = Fsm.thisContext();
+            // Guard condition
+            if (ctxt.isProcessorAvailable() == true &&
+                ctxt.getConnection().isOpen() == true) {
+                // Actions
+                ctxt.stopTimer("Idle");
+                ctxt.doWork();
+                // Next State
+                return Running
+            }
+            ctxt.rejectRequest();
+            return null; // loopback transition
+        }
+    }
