@@ -193,6 +193,54 @@ In the above example, if the resource request is granted, the state machine retu
         }
     }
 
+#### Default Transitions
+
+What happens if a state receives a transition that is not defined in that state? Tron has two separate mechanisms for handling that situation: the default state and the default transition of a state.
+
+##### Default State
+
+The "default" state is the outer enum class of the state enum singletons.  The class must, as it implements the _Transitions_ interface, defines all the transitions of the interface.  These are the methods that serve as the transitions of the "default" state.  State enum singletons, of course, may override this default transition behavior with their own method definitions.
+
+##### Default Transition
+
+Any state enum may define a "default" transition for the state.  The default transition is a no argument method returning the _Transitions_ interface.  It is marked with @Default:
+
+    Waiting() {
+        @Default
+        public MyFsm defaultTransition() {
+             Fsm.thisContext().protocolError();
+        }
+    }
+
+#### Invalid Transitions
+
+If a transition is not defined for a given state, the implementation of the transition should throw the _InvalidTransition_ exception:
+
+
+    Waiting() { 
+        public MyFsm waiting() {
+             throw new InvalidTransition();
+        }
+    }
+
+Note that because all transition methods must be defined on the enclosing enum class, you only need to define the invalid transition once, on this outer class, rather than implementing all transitions methods on the enumeration singleton instance:
+
+    public enum Protocol {
+        Waiting;
+        public MyFsm waiting() {
+            throw new InvalidTransition();
+        }
+    }
+
+#### Transition Lookup Order
+
+The addition of two kinds of default transitions means that Tron does not simply invoke the first method it finds.  The Tron FSM looks up transitions on the enumeration singleton in the following order:
+
+1. Declared methods on the state enumeration singleton
+2. Methods inherited by the state enumeration from the enclosing enum class
+3. Declared method annotated with @Default on the state enumeration singleton
+4. Method annotated with @Default on the enclosing enum class
+
 ### Entry and Exit Actions
 
 ![Entry and Exit Actions](http://smc.sourceforge.net/Images/EntryExit.png)
