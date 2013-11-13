@@ -121,7 +121,7 @@ In Tron, state transitions are implemented as methods.  The return value of the 
         return Suspended;
     }
 
-Here, the next state is the Suspended state of the TaskFsm.
+Here, the next state is the Suspended state of the Task.
 
 Note that because these are methods, you can do anything you want in the method.  Thus, you can use if/then/else statements to determine what the next state is.  This is how we implement transition guards in Tron:
 
