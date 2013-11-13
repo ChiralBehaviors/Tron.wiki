@@ -4,6 +4,7 @@ Welcome to the Tron wiki!
 ## Further Reading
 
 [Finite State Machine Model](https://github.com/Hellblazer/Tron/wiki/Finite-State-Machine-Model)
+
 [Task FSM Example](https://github.com/Hellblazer/Tron/wiki/Task-FSM-Example) - an introduction to the Tron FSM model through a simple Task FSM.
 
 ## Introduction
