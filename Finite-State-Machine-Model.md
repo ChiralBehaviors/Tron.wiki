@@ -241,6 +241,8 @@ The addition of two kinds of default transitions means that Tron does not simply
 3. Declared method annotated with @Default on the state enumeration singleton
 4. Method annotated with @Default on the enclosing enum class
 
+Note that Putting a @Default transition in the enclosing enum class means that all transitions will be handled - it is the transition method of last resort.
+
 ### Entry and Exit Actions
 
 ![Entry and Exit Actions](http://smc.sourceforge.net/Images/EntryExit.png)
