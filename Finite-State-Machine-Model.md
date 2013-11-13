@@ -129,14 +129,36 @@ Transition guards are simple the code used to implement the decision about how t
         }
     }
 
+#### Push Transition
+
+![Push Transition](http://smc.sourceforge.net/Images/PushTrans.png)
+
+For example:
+
+    Running() {
+        public MyFsm blocked() {
+            Fsm.thisFsm().push(Wait.Blocked);
+            Fsm.thisContext().getResource();
+            return Blocked;
+        }
+    }
+
+This causes the state machine to:
+
+1. Transition to the BlockPop state.
+2. Execute the BlockPop entry actions.
+3. Push to the Wait.Blocked state.
+4 Execute the Wait.Blocked entry actions.
+
+When Fsm issues a pop transition, control will return to BlockPop state and the pop transition is issued with that as the current state.
+
 ### Entry and Exit Actions
 
 ![Entry and Exit Actions](http://smc.sourceforge.net/Images/EntryExit.png)
 
 When a transition leaves a state, it executes the state's exit actions after executing the transition actions. When a transition enters a state, it executes the state's entry actions. A transition executes actions in this order:
 
-1. "From" state's exit actions.
-2. Set the current state to null.
-3. The transition actions in the same order as defined in the .sm file.
-4. Set the current state to the "to" state.
-1. "To" state's entry actions.
+1. The transition actions (code in the method)
+2. "From" state's exit actions. 
+3. Set the current state to the "to" state.
+4. "To" state's entry actions.
