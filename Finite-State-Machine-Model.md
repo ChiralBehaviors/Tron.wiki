@@ -1,7 +1,7 @@
 This page describes the FSM model
 ***
 
-## Finite State Machine Model
+## The Finite State Machine
 
 A finite state machine in Tron is defined by a single interface that declares the union of all transitions in the FSM.  This interface is referred to as the _Transitions_ interface for the FSM.  These methods all have the return type of the same _Transitions_ interface where the methods are defined.  For example:
 
