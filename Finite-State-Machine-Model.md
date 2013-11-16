@@ -243,10 +243,15 @@ The addition of two kinds of default transitions means that Tron does not simply
 
 1. Declared methods on the state enumeration singleton
 2. Methods inherited by the state enumeration from the enclosing enum class
-3. Declared method annotated with @Default on the state enumeration singleton
-4. Method annotated with @Default on the enclosing enum class
+
+If the transition method throws an InvalidTransition exception, then:
+
+1. Declared method annotated with @Default on the state enumeration singleton
+2. Method annotated with @Default on the enclosing enum class
 
 Note that Putting a @Default transition in the enclosing enum class means that all transitions will be handled - it is the transition method of last resort.
+
+Note that you should **always** throw the InvalidTransition exception if the state does not use the transition.  This can be done in the "default" transitions of the enclosing enumeration class, so you don't have to implement these on each singleton - the "default" transition will be inherited by the enum singletons.  Throwing the InvalidTransition is essential to the lookup process for the @Default transition, defined either in the enum singleton or the enclosing enumeration class.
 
 ### Entry and Exit Actions
 
