@@ -125,7 +125,9 @@ As transitions are methods, any arbitrary code can be executed in them.  For exa
 
 #### FSM Execution State When Actions are Performed
 
-All actions execute with a constant FSM execution state, regardless of the type of transaction.  For example, if firing a push or pop transaction, the current state of the FSM, during the **entire** execution of the transition method remains unchanged. 
+All actions execute with a constant FSM execution state, regardless of the type of transaction.  For example, if firing a push or pop transaction, the current state of the FSM, during the **entire** execution of the transition method remains unchanged.
+
+Note that this is different from the SMC semantics, in that actions taken in the transition - i.e. actions in the transition method - execute with the current state of the FSM set.  In SMC, the current state of the FSM is undefined.
 
 #### Transition Guards
 
