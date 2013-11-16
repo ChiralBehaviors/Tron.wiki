@@ -34,3 +34,40 @@ In this example, the fsm is constructed using the context instance, MyFsm as the
 
 ## FSM API
 
+The Fsm class defines the following public methods:
+
+    public void enterStartState()
+    public Context getContext()
+    getCurrentState()
+    public Logger getLog()
+    public Transitions getPreviousState()
+    public String getTransition()
+    public Transitions getTransitions()
+    public Transitions pop()
+    public void push(Transitions state)
+    public void setCurrentState(Transitions state)
+    public void setLog(Logger log)
+
+The _enterStartState()_ method executes the entry action of the initial state of the FSM.  When the Fsm is constructed, the current state of the Fsm is set to the initial state you passed into construction method.  However, the @Entry of this action - if defined - is not evaluated.  This is done to allow you to control this during your own initialization, as you won't have the constructed Fsm until the construction is finished and you may well need this when the @Entry action of the initial state is evaluated.
+
+The _getContext()_ method returns the context object you passed in during construction.
+
+The _getCurrentState()_ method returns the current state of the Fsm.  Note that this is not thread safe.
+
+The _getLog()_ method returns the log used by this Fsm instance.
+
+The _getPreviousState()_ method returns the previous state of the Fsm, or null if there was none (for example, right after construction.  Note that this method is not thread safe.
+
+The _getTransition()_ method returns the String representation of the transition fired on the previous state that resulted in the current state of the Fsm.  Note that this method is not thread safe.
+
+The _getTransitions()_ method returns the Fsm transitions proxy that implements _Transitions_ interface.  This is the object you use to fire transitions on the Fsm.
+
+The _pop()_ method pops the state stack of the Fsm, and returns a transitions proxy that may be used to send a transition to the return state of the Fsm.  This is used in Pop Transitions.  Note that the actual pop does not occur after this method returns - i.e. the Fsm is still in the same current state as before this method is executed.  Rather, the pop occurs after the current transition has fired.  You may only pop once per transition firing.
+
+The _push(Transitions state)_ method pushes the current state of the Fsm onto the state stack, and the supplied state becomes the current state of the Fsm.  This is used in Push Transitions.    Note that the actual push does not occur after this method returns - i.e. the Fsm is still in the same current state as before this method is executed.  Rather, the push occurs after the current transition has fired.  You may only push once per transition firing.
+
+**Note that _push()_ and _pop()_ are mutually exclusive.  You cannot _push()_ and _pop()_ in the same transition.**
+
+The _setCurrentState(Transitions state)_ sets the current state of the Fsm to the supplied state.  The @Entry action of the state is not evaluated.  To do so, you must send the _enterStartState()_ method.
+
+The _setLog(Logger log)_ sets the logger for this Fsm instance.  Log messages within the Fsm implementation will appear on this log.  If no log is set, the default logger for the Fsm class is used.
