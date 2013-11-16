@@ -5,7 +5,7 @@ Welcome to the Tron wiki!
 
 [Finite State Machine Model](https://github.com/Hellblazer/Tron/wiki/Finite-State-Machine-Model) - the Tron FSM model, illustrating the state model, transitions, guards, actions and such.
 
-[Usage](https://github.com/Hellblazer/Tron/wiki/Usage) construction and usage of the FSM
+[Usage](https://github.com/Hellblazer/Tron/wiki/Usage) - construction and usage of the FSM
 
 [Task FSM Example](https://github.com/Hellblazer/Tron/wiki/Task-FSM-Example) - an introduction to the Tron FSM model through a simple Task FSM.
 
