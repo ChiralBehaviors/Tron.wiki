@@ -31,3 +31,6 @@ For example:
     Fsm<MyContext, MyFsm> fsm = Fsm.construct(context, MyFsm.class, Protocol.Initial, true);
 
 In this example, the fsm is constructed using the context instance, MyFsm as the transitions interface definition, using the Protocol.Initial as the initial state of the FSM, and will synchronize state transitions of the FSM.
+
+## FSM API
+
