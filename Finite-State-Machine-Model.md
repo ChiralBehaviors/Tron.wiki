@@ -193,7 +193,7 @@ In the above example, if the resource request is granted, the state machine retu
             Fsm.thisContext().cleanUp();
             return null; // value always ignored in a pop transition
         }
-        public MyFsm granted() {
+        public MyFsm denied() {
             Fsm.thisFsm().pop().failed();
             Fsm.thisContext().cleanUp();
             return null; // value always ignored in a pop transition
