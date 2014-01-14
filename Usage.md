@@ -38,7 +38,7 @@ The Fsm class defines the following public methods:
 
     public void enterStartState()
     public Context getContext()
-    getCurrentState()
+    public Transitions getCurrentState()
     public Logger getLog()
     public Transitions getPreviousState()
     public String getTransition()
