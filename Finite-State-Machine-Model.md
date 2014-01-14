@@ -31,7 +31,7 @@ The executing state of an FSM is composed of:
 * previous state - the previous state of the Fsm
 * transition - the last transition fired on the previous state
 * state stack - the stack of pushed states
-* log - the Log4J logger that the instance uses
+* log - the SLF4J logger that the instance uses
 
 #### Synchronization
 
