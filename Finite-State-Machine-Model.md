@@ -161,7 +161,7 @@ For example:
         public MyFsm blocked() {
             Fsm.thisFsm().push(Wait.Blocked);
             Fsm.thisContext().getResource();
-            return Blocked;
+            return BlockPop;
         }
     }
 
