@@ -407,6 +407,6 @@ To implement the transition behavior for each of states, we simply override the 
 
 You can find the Task FSM example, and a simple test for it in the Tron codebase:
 
-[Task FSM implementation](https://github.com/ChiralBehaviors/Tron/tree/master/src/test/java/com/chiralbehaviors/tron/examples/task)
+[Task FSM implementation](https://github.com/ChiralBehaviors/Tron/tree/master/framework/src/test/java/com/chiralbehaviors/tron/examples/task)
 [Task FSM Simple Test]
-(https://github.com/ChiralBehaviors/Tron/tree/master/src/test/java/com/chiralbehaviors/tron/TestTask.java)
+(https://github.com/ChiralBehaviors/Tron/blob/master/framework/src/test/java/com/chiralbehaviors/tron/TestTask.java)
