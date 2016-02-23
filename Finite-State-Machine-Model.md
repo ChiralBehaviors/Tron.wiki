@@ -169,9 +169,8 @@ This causes the state machine to:
 
 1. Execute all actions in the transition in the current state of the Fsm.
 2. Transition to the BlockPop state.
-3. Execute the BlockPop entry actions.
-4. Push to the Wait.Blocked state.
-5. Execute the Wait.Blocked entry actions.
+3. Push to the Wait.Blocked state.
+4. Execute the Wait.Blocked entry actions.
 
 When Fsm issues a pop transition, control will return to BlockPop state and the pop transition is issued with that as the current state.
 
