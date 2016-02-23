@@ -87,7 +87,7 @@ A simple transition is a method that returns the next state of the FSM.  In its 
         public MyFsm run() { return Running }
     
 
-In this example, the next state of the FSM when this _transitionA()_ transition is fired is the **B** state.
+In this example, the next state of the FSM when this _run()_ transition is fired is the **Running** state.
 
 #### An External Loopback Transition
 
