@@ -21,7 +21,15 @@ Note that transitions are simply methods; they may take arguments:
 
 #### Finite State Machine Context
 
-Every FSM has a context object that implements the actions of the FSM.  This object is supplied when the FSM instance is created.
+Every FSM has a context object that implements the actions of the FSM.  This object is supplied when the FSM instance is created.  To access this in the FSM implementation, two methods are available.  The first is to call the static accessor _Fsm.thisFsm()_ and _Fsm.thisContext()_.  Alternatively, as shown in these examples, your FSM transitions interface can extend the _FsmExecutor_ interface.  This interface packages up access to the Fsm instance and context, making the code far cleaner.  For example:
+
+    public interface MyFsm extends FsmExecutor<MyContext, MyFsm> {
+       MyFsm transitionA();
+       MyFsm transitionB();
+       MyFsm transitionC();
+    }
+
+With this in place, one can now use _this.fsm()_ and _this.context()_ for access.  This mechanism is used throughout the examples below.
 
 #### FSM Execution State
 
@@ -117,8 +125,8 @@ As transitions are methods, any arbitrary code can be executed in them.  For exa
 
     Idle() {
         public MyFsm run() {
-            Fsm.thisContext().stopTimer("Idle");
-            Fsm.thisContext().doWork();
+            context().stopTimer("Idle");
+            context().doWork();
             return Running;
         }
     }
@@ -137,7 +145,7 @@ Transition guards are simple the code used to implement the decision about how t
 
     Idle() {
         public MyFsm run() {
-            MyContext ctxt = Fsm.thisContext();
+            MyContext ctxt = context();
             // Guard condition
             if (ctxt.isValid()) {
                 // Actions
@@ -159,8 +167,8 @@ For example:
 
     Running() {
         public MyFsm blocked() {
-            Fsm.thisFsm().push(Wait.Blocked);
-            Fsm.thisContext().getResource();
+            fsm().push(Wait.Blocked);
+            context().getResource();
             return BlockPop;
         }
     }
@@ -188,13 +196,13 @@ In the above example, if the resource request is granted, the state machine retu
 
     Waiting() {
         public MyFsm granted() {
-            Fsm.thisFsm().pop().ok();
-            Fsm.thisContext().cleanUp();
+            fsm().pop().ok();
+            context().cleanUp();
             return null; // value always ignored in a pop transition
         }
         public MyFsm denied() {
-            Fsm.thisFsm().pop().failed();
-            Fsm.thisContext().cleanUp();
+            fsm().pop().failed();
+            context().cleanUp();
             return null; // value always ignored in a pop transition
         }
     }
@@ -214,7 +222,7 @@ Any state enum may define a "default" transition for the state.  The default tra
     Waiting() {
         @Default
         public MyFsm defaultTransition() {
-             Fsm.thisContext().protocolError();
+             context().protocolError();
         }
     }
 
