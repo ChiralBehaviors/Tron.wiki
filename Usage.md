@@ -1,6 +1,10 @@
 This page describes the construction and use of a Tron Finite State Machine
 ***
 
+## FsmExecutor
+
+The FsmExecutor interface provides convenient access to the current FSM within the implementation.  Simply extend this interface on your transitions interface, and then one can call _fsm()_, rather than _Fsm.thisFsm()_ and _context()_, rather than _Fsm.thisContext()_.
+
 ## Construction
 
 The construction of an Fsm is done via a static factory method on the Fsm class: 
@@ -45,7 +49,6 @@ The Fsm class defines the following public methods:
     public Transitions getTransitions()
     public Transitions pop()
     public void push(Transitions state)
-    public void setCurrentState(Transitions state)
     public void setLog(Logger log)
 
 The _enterStartState()_ method executes the entry action of the initial state of the FSM.  When the Fsm is constructed, the current state of the Fsm is set to the initial state you passed into construction method.  However, the @Entry of this action - if defined - is not evaluated.  This is done to allow you to control this during your own initialization, as you won't have the constructed Fsm until the construction is finished and you may well need this when the @Entry action of the initial state is evaluated.
@@ -67,7 +70,5 @@ The _pop()_ method pops the state stack of the Fsm, and returns a transitions pr
 The _push(Transitions state)_ method pushes the current state of the Fsm onto the state stack, and the supplied state becomes the current state of the Fsm.  This is used in Push Transitions.    Note that the actual push does not occur after this method returns - i.e. the Fsm is still in the same current state as before this method is executed.  Rather, the push occurs after the current transition has fired.  You may only push once per transition firing.
 
 **Note that _push()_ and _pop()_ are mutually exclusive.  You cannot _push()_ and _pop()_ in the same transition.**
-
-The _setCurrentState(Transitions state)_ sets the current state of the Fsm to the supplied state.  The @Entry action of the state is not evaluated.  To do so, you must send the _enterStartState()_ method.
 
 The _setLog(Logger log)_ sets the logger for this Fsm instance.  Log messages within the Fsm implementation will appear on this log.  If no log is set, the default logger for the Fsm class is used.
