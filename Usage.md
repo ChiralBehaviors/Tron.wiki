@@ -1,7 +1,7 @@
 This page describes the construction and use of a Tron Finite State Machine
 ***
 
-## FsmExecutor
+## FsmExecutor interface
 
 The FsmExecutor interface provides convenient access to the current FSM within the implementation.  Simply extend this interface on your transitions interface, and then one can call _fsm()_, rather than _Fsm.thisFsm()_ and _context()_, rather than _Fsm.thisContext()_.
 
