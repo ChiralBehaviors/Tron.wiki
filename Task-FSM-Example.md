@@ -25,7 +25,7 @@ The transitions of the FSM are:
 
 The FSM is defined by a Java interface.  This interface defines the transition methods of the FSM.  So, we create an interface:
 
-    public interface TaskFsm {
+    public interface TaskFsm extends FsmExecutor<TaskModel, TaskFsm> {
         TaskFsm block();
         TaskFsm delete();
         TaskFsm done();
@@ -36,7 +36,7 @@ The FSM is defined by a Java interface.  This interface defines the transition m
         TaskFsm unblock();
     }
 
-Note that the return type of each transition method is the interface itself.  This is a requirement in the Tron FSM model, as the transition returns the next state transition.
+Note that the return type of each transition method is the interface itself.  This is a requirement in the Tron FSM model, as the transition returns the next state transition.  Note that we extend _FsmExecutor_.  This makes it easy to obtain the currently executing Fsm and Context in the state transition method implementations
 
 ## The Finite State Machine Context
 
@@ -131,6 +131,8 @@ Inside your transition methods, you can access both the _context_ and the curren
     TaskModel context = Fsm.thisContext();
     Fsm<TaskModel, TaskFsm> fsm = Fsm.thisFsm();
 
+Alternatively (and preferably) as this example illustrates, leveraging default interface implementations we can extend FsmExecutor and simply use the methods _context()_ and _fsm()_ in all the state transition implementations.
+
 ### Implementing the transitions
 
 So how do we implement the FSM?  We do that by implementing the transitions defined on the TaskFsm interface:
@@ -153,16 +155,7 @@ So how do we implement the FSM?  We do that by implementing the transitions defi
         public TaskFsm unblock() { return null;}
     }
 
-These methods defined at the top level of the enumeration class are known as the _default_ transitions for the states.  These methods are inherited by each of the enumeration.  Currently, they simply return _null_, which is the _internal loopback_ state transition.  However, each state responds differently to the transition.  So, how do we implement that behavior?
-
-First, we define two static helper methods on the enumeration to give us access to the FSM context:
-
-    private static TaskModel context() {
-        TaskModel context = Fsm.thisContext();
-        return context;
-    }
-
-Of course we could simply repeat this code block whenever we need the FSM context, but this convenience method helps keep our code compact and understandable.
+These methods defined at the top level of the enumeration class are known as the _default_ transitions for the states.  These methods are inherited by each of the enumeration.  Currently, they simply return _null_, which is the _internal loopback_ state transition.  However, each state responds differently to the transition.  So, how do we implement that behaviour?
 
 ### Entry and Exit Actions
 
@@ -179,7 +172,7 @@ In this example, the **Running** state defines an action to take when the FSM tr
 
 ## Putting It All Together
 
-So, with all that out of the way, lets finish the example. 
+So, with all that out of the way, lets finish the example. This code illustrates the concrete implementation of the state transition behaviour defined by the FSM.
 
 To implement the transition behavior for each of states, we simply override the method on that state.  Here's the completed Task state transition implementation:
 
